@@ -1,3 +1,34 @@
+##Binary Search
+The array should be sorted. The basic principle of this algorithm is to compare the key with the middle element. If key is equal to the middle element, the algorithm terminates returing the index. If key is greater than the middle element, search in the upper half otherwise search in the lower half. In every iteration we reduce the number of the elements by half(reduce the search space by half).
+
+    int search(vector<int>& nums, int key)
+    {
+        int l = 0, u = nums.size() - 1;
+        while(l <= u){
+            int mid = ((u - l) / 2) + l;
+            int midElement = nums[mid];
+            if(midElement == key){
+                return mid;
+            }
+            
+            if(l == u){
+                return -1;
+            }
+            
+            if(midElement < key){
+                l = mid + 1;
+            }
+            else{
+                u = mid - 1;
+            }
+        }
+        
+        return -1;
+    }
+
+Time Complexity: O(log n)
+
+
 ##Kth Order Statistic
 The main purpose of this algorithm is to find the Kth largest element in an array of elements. The main part of this algorithm is the partition function. Partition function  takes an array and places an element in final position. Final position refers to the position of that particular element in the sorted order.
 
