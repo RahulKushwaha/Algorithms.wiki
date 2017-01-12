@@ -33,12 +33,17 @@ Method 2:
 	int result = n;
 	int limit = sqrt(n);
 	for(int i = 2; i <= limit; i ++){
-		// Here we are checking if i, the prime number, divides n.
-		// It is not explicit that i is prime in this case and it is not, but if we look closer in the loop, it is evident 
-		// that when we start with i = 2 and keep on dividing the number n with i until n is no more divisible by i.
-		// What happens as a result is that other multiples of i will not be able to divide the number.
-		// For example: n = 24. When i = 2 and we keep on dividing 8 by 2 until it is not more divisible then it is not possible for the remaining number, 3,
-		// to be divisible by 4 or 8.  
+		/*
+		Here we are checking if i, the prime number, divides n.
+		It is not explicit that i is prime in this case and it is not,
+		but if we look closer in the loop, it is evident that when we 
+		start with i = 2 and keep on dividing the number n with i until
+		n is no more divisible by i. What happens as a result is that other
+		multiples of i will not be able to divide the number. 
+		For example: n = 24. When i = 2 and we keep on dividing 8 by 2 until
+		it is not more divisible then it is not possible for the remaining
+		number, 3, to be divisible by 4 or 8.  
+		*/
 		if(n % i){
 			while(n % i == 0){
 				n /= i;
