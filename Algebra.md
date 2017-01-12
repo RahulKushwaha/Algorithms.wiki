@@ -1,10 +1,4 @@
-#Euler Totient Function: 
-
-phi(n) = It tells us the count of numbers from 1 to n, including n, which are relatively prime to n.
-
-Two numbers, a & b, are called relatively prime if GCD(a, b) = 1;
-
-Definition of the GCD function: 
+#Greatest Common Divisor: 
 
 	int GCD(int a, int b){
 		if(a == 0){
@@ -13,6 +7,12 @@ Definition of the GCD function:
 
 		return GCD(b % a, a);
 	}
+
+#Euler Totient Function: 
+
+phi(n) = It tells us the count of numbers from 1 to n, including n, which are relatively prime to n.
+
+Two numbers, a & b, are called relatively prime if GCD(a, b) = 1;
 
 Method 1: 
 We can iterate over all the numbers from 1 to n and calculate the for each number if the GCD is 1.
@@ -25,7 +25,9 @@ We can iterate over all the numbers from 1 to n and calculate the for each numbe
 	}
 
 ** Total number of bits present in a number is equal to log2(n). Similarly, total number of digits in the number, radix 10, will be log10(n)
+
 Time Complexity:  O(n * numberOfDigits(n)) = O(n log10(n))
+
 Each call to the GCD funtion takes O(log10(n)).
 
 Method 2: 
