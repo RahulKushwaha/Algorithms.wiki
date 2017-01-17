@@ -90,3 +90,31 @@ Therefore to solve all the queries of block we will be moving the right index by
 	Time Complexity for a block: O(Q * k + n)
 	Time Complexity: O(k * (Q * k + n)) = O(kQ + k^2 + kn) = O(kQ + n + kn) = O(k*(Q + n))
 
+##Sparse Table:
+Here is another decomposition where we divide the input array in overlapping segments each of size 2^j, 0 <= j <= log(n).
+Let us denote all the segments as lookup[i][j]
+	
+	lookup[i][j] = f(input[i], ..., input[i + 2^j - 1])
+
+For example:
+	
+	int p = log2(j - i + 1);
+	Min(i, j) = Minimum(lookup[i][p], lookup[j - pow(2, j) + 1][p])
+
+	Min(2, 10) = Minimum(lookup[2][3], lookup[3][10])
+	lookup[2][3] and lookup[3][10] cover the whole input required by i and j.
+
+Min Query Time Complexity: O(1)
+
+For problems which can be answered by overlapping segements, eg. Min, Max.., the query time will be constant. Problems which require disjoint segments, eg. Sum, will be solved in O(lg n) time.
+
+Sum Query: 
+
+	Sum(2, 11) = Sum(2, 9) + sum(10, 11)
+	which can be translated to 
+	Sum(2, 11) = lookup[2][3] + lookup[10][1]
+
+Time Complexity: 
+        
+        Query Time: O(1) [Overlapping Segments], O(lg n) [Disjoint Segment]
+        Space Complexity: O(n lg n)
