@@ -40,7 +40,7 @@ After dividing the input into d segments of size d we have the following result:
 	.
 	lookup[n] = Min(input[n - 2], input[n - 1], input[n])
 
-Generally we can say: 
+Therefore to evaluate the function, Min(i, j), we can say 
 	
 	Min(i, j) = Min(lookup[i], lookup[i + 1], lookup[i + 2], ..., lookup[i + k]])
 	where i + k + d < j
@@ -48,10 +48,13 @@ Generally we can say:
 If j - i < d, then we can go through all the elements in the range to find the Min value, O(d).
 If (j - i) == n, then we have to go through at most d segments. 
 
-There is a caveat for the boundary segments. 
+However, there is a caveat. It is possible that the boundary segments may not completely align with the segment size. 'i' and 'j' point to a location somewhere inside the block. In those cases we cannot use the lookup table. Rather, we wil have to compute the value of the function using the naive method in those two blocks and for rest of the blocks that lie between i and j we can use the lookup table.
 
 For example: 
-	Query = Min(3, 7)
+	Query = Min(3, 97), n = 5
+	Min(3, 97) = Minimun(Min(3, 5), lookup[2], lookup[3], ... , lookup[18], Min(95, 97) 
+	Every query can be decomposed into combination of queries consisting of at most 2 partial segments
+	and a number of full segments. 
 
 In this case the first segment, lookup[1], contains two extra elements, input[1] and input[2], and therefore cannot be used. To counter this problem we ignore the first segment and go thourgh all the elements in the input from i to (floor(i / d) * d + d). The same can be said about the end segment when j does not align completely with the ending segments.
 
@@ -66,4 +69,24 @@ In this case the first segment, lookup[1], contains two extra elements, input[1]
 
 
 Space Complexity: O(sqrt n)
+
 Query Time Complexity: O(sqrt n) + 2 * O(sqrt n) = O(sqrt n)
+
+##MO Algorithm
+
+There is another way we can apply those decompostions. If the problem involves offline queries, queries which do not modify the input and therefore can be rearranged before answering, we can apply sqrt decomposition to the queries.
+We can collect all the queries and sort them in a manner that allows for reducing the overall time complexity.
+
+Let us borrow the structure of query from above
+
+	Query = f(x, y)
+	Where f can be a variety of functions like: Min, Max, Sum, etc,.
+
+After getting all the queries in a single collection we can divide them into blocks. The left index, x or i, is used to get the block index and all the queries inside a block are sorted according to the right index, y or j.
+
+Therefore to solve all the queries of block we will be moving the right index by at most n, as they are all sorted, and the left index by at most Q where Q is the total number of queries.
+	
+	Let us denote sqrt(n) by k.
+	Time Complexity for a block: O(Q * k + n)
+	Total Time Complexity: O(k * (Q * k + n)) = O(kQ + k^2 + kn) = O(kQ + n + kn) = O(k*(Q + n))
+
