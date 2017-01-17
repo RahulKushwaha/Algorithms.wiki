@@ -74,7 +74,7 @@ Query Time Complexity: O(sqrt n) + 2 * O(sqrt n) = O(sqrt n)
 
 ##MO Algorithm
 
-There is another way we can apply those decompostions. If the problem involves offline queries, queries which do not modify the input and therefore can be rearranged before answering, we can apply sqrt decomposition to the queries.
+There is another way we can apply the decomposition. If the problem involves offline queries, queries which do not modify the input and therefore can be rearranged before answering, we can apply sqrt decomposition to the queries.
 We can collect all the queries and sort them in a manner that allows for reducing the overall time complexity.
 
 Let us borrow the structure of query from above
@@ -88,5 +88,5 @@ Therefore to solve all the queries of block we will be moving the right index by
 	
 	Let us denote sqrt(n) by k.
 	Time Complexity for a block: O(Q * k + n)
-	Total Time Complexity: O(k * (Q * k + n)) = O(kQ + k^2 + kn) = O(kQ + n + kn) = O(k*(Q + n))
+	Time Complexity: O(k * (Q * k + n)) = O(kQ + k^2 + kn) = O(kQ + n + kn) = O(k*(Q + n))
 
