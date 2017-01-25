@@ -107,3 +107,76 @@ For example: During the ith step we scan the input from i to i + k where k is th
 	}
 
 Time Complexity = O(n)
+
+###Suffix Array
+As the name suggests Suffix Array is a collection of all the suffixes of the input.
+
+For example: Denoting Suffix Array by sa[]
+
+	input = "banana"
+	sa[0] = "banana"
+	sa[1] = "anana"
+	sa[2] = "nana"
+	sa[3] = "ana"
+	sa[4] = "na"
+	sa[5] = "n"
+
+This collection of string can be very useful if we can sort them. Using quick sort to sort all the strings will be very time consuming. Total time taken by quicksort is O(n * n lg n) as each comparison can take O(n) time(comparing two strings can take O(n) time in the worst case scenario). Instead of using quicksort we can use Most Significant Bit Sort.
+
+The total space taken by all the suffixes is (n + n - 1 + n - 2 + .. 1) = O(n^2) which is very high. To avoid this we can make an array called rank as shown in the code below. The array rank stores the index of starting character of the suffix.
+	
+	struct SuffixArray {
+	    string str;
+	    vector<int> ranks;
+	    int length;
+
+	    SuffixArray(string& input) : length(input.size()), str(input) {
+	        for (int i = 0; i < length + 1; i++) {
+	            ranks.push_back(i - 1);
+	        }
+	    }
+
+	    void build() {
+	        vector<int> aux(length + 1);
+	        msbSort(&ranks[0], &aux[0], 0, length, 0);
+	    }
+
+	    void msbSort(int* ranks, int* aux, int low, int high, int offset) {
+	        if (low >= high) {
+	            return;
+	        }
+
+	        // 256 + 1
+	        // when the string is shorter than the offset, we assign a special negative value which
+            // also needs to be accomodated in the count array.
+	        int count[256 + 1] = { 0 };
+
+	        for (int i = low; i <= high; i++) {
+	            int ch = ranks[i] == -1 | ranks[i] + offset >= length ? -1 : str[ranks[i] + offset];
+	            count[ch + 1] ++;
+	        }
+
+	        for (int i = 1; i < 256 + 1; i++) {
+	            count[i] += count[i - 1];
+	        }
+
+	        for (int i = low; i <= high; i++) {
+	            int ch = ranks[i] == -1 | ranks[i] + offset >= length ? -1 : str[ranks[i] + offset];
+	            // 1 is added to every charater so that '-1' can also be accomodated.
+	            int index = --count[ch + 1];
+	            aux[index] = ranks[i];
+	        }
+
+	        for (int i = low; i <= high; i++) {
+	            ranks[i] = aux[i - low];
+	        }
+
+	        for (int i = 0; i < 256; i++) {
+	            if (count[i + 1] - count[i] <= 1) {
+	                continue;
+	            }
+
+	            msbSort(ranks, aux, low + count[i], low + count[i + 1] - 1, offset + 1);
+	        }
+	    }
+	};
