@@ -47,3 +47,63 @@ So in essence we calculate hash of each substring of length m and compare it wit
 
 
 ###Z Function
+This function calculates for each index i, 0 <= i <= n, the length of the substring, k, for which input.substr(0, k) == input.substr(i, k).
+
+For example:
+	
+	input = "aaabaab"
+	z[0] = 0
+	z[1] = 2
+	z[2] = 1
+	z[3] = 0
+	z[4] = 2
+	z[5] = 1
+	z[6] = 0
+
+Naive Method:
+
+	vector<int> z_function(string& input){
+		int n = input.size();
+		vector<int> z(n);
+
+		for(int i = 1; i < n; i ++){
+			int counter = 0, index = i;
+			for(int j = 0; input[index] == input[j] ; j ++, index ++, counter ++);
+
+			z[i] = counter;
+		}
+
+		return z;
+	}
+
+Time Complexity: O(n^2)
+
+Linear Time Algorithm:
+
+If we look carefully at the above algorithm we can see that computation of the previous steps can be used to compute the value for the current step.
+
+For example: During the ith step we scan the input from i to i + k where k is the value of the z function. This means that substring starting from i to i + k is equal to substring from 0 to k according to the definition of z function. Let us denote i as l and i + k as r. Therefore we can say that for j , l < j <= r, the value of z function can be approximated by z[j - l] rather than assigning 0 as the initial value. But there is a caveat that the value z[j - l] can exceed the length of the string. To avoid that we can use z[j] = min(z[j - l], r - j + 1). And if j does not lie in the range l to r, we can initialize z[j] to 0. After initializing z[j] to appropriate values depending on the values of l, r and j itself we can run the trivial algorithm to expand values of z[j]. After calculating the new value of z function we can update the value of l and r if z[j] + j - 1 > r. 
+
+	
+	vector<int> z_function(string& input){
+		int n = input.size();
+		vector<int> z(n);
+
+		for(int i = 1, l = 0, r = 0; i < n; i ++){
+			if(i < r){
+				z[i] = min(z[i - l], r - i + 1);
+			}
+
+			while(i + z[i] < n && input[z[i]] == input[i + z[i]]){
+				z[i] ++;
+			}
+
+			if(i + z[i] - 1 > r){
+				l = i, r = i + z[i] - 1;
+			}
+		}
+
+		return z;
+	}
+
+Time Complexity = O(n)
