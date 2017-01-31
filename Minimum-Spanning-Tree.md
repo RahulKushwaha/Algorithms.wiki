@@ -43,7 +43,7 @@ Let us first define an empty graph called MST. Sort all the edges of the input g
 	    }
 	    
 	    UnionFind(int n): numberOfNodes(n){
-	        if(n == 0
+	        if(n == 0)
 	            return;
 	        
 	        links = new int[n];
