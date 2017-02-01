@@ -61,8 +61,7 @@ In this case the first segment, lookup[1], contains two extra elements, input[1]
 	Query = Min(i, j)
 	
 	Starting Segment = (floor(i / d) * d)  == i ? floor(i / d) : floor(i / d) + 1
-	He we have ignored the segment, lookup[floor(i / d)], if if contains elements less than i.
-
+	Here we have ignored the segment, lookup[floor(i / d)] if contains elements less than i.
 
 	Last Segment = (floor(j / d) * d + d) == j ? floor(j / d) : floor(j / d) - 1
 	Ignore the last segment if it contains greater than j.
