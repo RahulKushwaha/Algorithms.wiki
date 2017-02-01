@@ -67,10 +67,57 @@ In this case the first segment, lookup[1], contains two extra elements, input[1]
 	Last Segment = (floor(j / d) * d + d) == j ? floor(j / d) : floor(j / d) - 1
 	Ignore the last segment if it contains greater than j.
 
-
 Space Complexity: O(sqrt n)
 
 Query Time Complexity: O(sqrt n) + 2 * O(sqrt n) = O(sqrt n)
+
+	class RMQ {
+	private:
+		int blocks[SIZE];
+		int size;
+
+	public:
+		RMQ(int n) : size(ceil(sqrt(n))) {
+
+			for (int i = 0; i <= size; i++) {
+				int answer = INT_MAX;
+				int limit = i * size + size;
+				for (int j = i * size; j < limit && j < n; j++) {
+					answer = min(answer, input[j]);
+				}
+
+				blocks[i] = answer;
+			}
+		}
+
+		int query(int l, int r) {
+			int answer = input[l];
+			int leftIndex = l / size, rightIndex = r / size;
+
+			if (l != leftIndex * size) {
+				int limit = leftIndex * size + size;
+				for (int i = l; i < limit && i <= r; i++) {
+					answer = min(answer, input[i]);
+				}
+
+				leftIndex++;
+			}
+
+			if (rightIndex * size + size - 1 != r) {
+				for (int i = max(rightIndex * size, l); i <= r; i++) {
+					answer = min(answer, input[i]);
+				}
+
+				rightIndex--;
+			}
+
+			for (int i = leftIndex; i <= rightIndex; i++) {
+				answer = min(blocks[i], answer);
+			}
+
+			return answer;
+		}
+	};
 
 ##MO Algorithm
 
