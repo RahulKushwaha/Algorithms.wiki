@@ -37,7 +37,8 @@ Orientation: Let us define three points on a plane, (A, B, C), and connect them.
         // Positive: Clockwise
         // Negative: Counter Clockwise
         // Zero: Collinear Points
-        return (b.second - a.second) * (c.first - b.first) - (c.second - b.second) * (b.first - a.first);
+        return (b.second - a.second) * (c.first - b.first) -
+               (c.second - b.second) * (b.first - a.first);
     }
 
 
