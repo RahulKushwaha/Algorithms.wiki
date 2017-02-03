@@ -90,6 +90,7 @@ Before going straight in the algorithm it is important to note that points on th
 
 			Add the current point at the end of the output.
 
+There is a possibility that the last point 3 points selected, indirectly, by the above algorithm can be collinear. Using the above algorithm we are making sure that whenever any three points are collinear we remove the middle one. But to complete the convex hull the last point has to be connected to the starting point. Therefore the last two points and the first points can be all collinear. To avoid this situation what we can do it after sorting all the points we can append the starting point at the end. In this we will if the last two points and the starting point are collinear and remove the last one if necessary. The output will now contain the first point repeated. Once as the starting point and once as the end point. We will have to remove the this repeated point explicitly as shown in the code below.
 
 	#define SIZE 100001
 	using namespace std;
@@ -100,7 +101,8 @@ Before going straight in the algorithm it is important to note that points on th
 	pair<int, int> a;
 
 	long distance(pair<int, int>& a, pair<int, int>&b) {
-		return (b.first - a.first)* (b.first - a.first) + (b.second - a.second)* (b.second - a.second);
+		return (b.first - a.first)* (b.first - a.first) +
+               (b.second - a.second)* (b.second - a.second);
 	}
 
 	long inline orientation(pair<int, int>& a, pair<int, int>& b, pair<int, int>& c) {
@@ -108,7 +110,7 @@ Before going straight in the algorithm it is important to note that points on th
 		// Negative: Counter Clockwise
 		// Zero: Collinear Points
 		return ((long)b.second - (long)a.second) * ((long)c.first - (long)b.first) -
-			((long)c.second - (long)b.second) * ((long)b.first - (long)a.first);
+			   ((long)c.second - (long)b.second) * ((long)b.first - (long)a.first);
 	}
 
 	bool inline orientation_1(pair<int, int>& b, pair<int, int>& c) {
