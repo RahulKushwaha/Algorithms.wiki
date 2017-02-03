@@ -83,7 +83,8 @@ Problem: Given a set of points check their presence in the Convex Polygon.
 	pair<ll, ll> inputB[SIZE / 2];
 
 	ll inline orientation(pair<ll, ll>& a, pair<ll, ll>& b, pair<ll, ll>& c) {
-		return (c.second - b.second) * (b.first - a.first) - (b.second - a.second) * (c.first - b.first);
+		return (c.second - b.second) * (b.first - a.first) -
+                       (b.second - a.second) * (c.first - b.first);
 	}
 
 	int binsearch(pair<ll, ll>& point, int h) {
