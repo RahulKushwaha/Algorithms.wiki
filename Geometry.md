@@ -75,7 +75,7 @@ In order to solve this problem faster we need to understand one thing that a con
 
 As we can see in the above figure: Polygon = ABC + ACD + ADE + AEF. A is used as the pivot point in the above polygon. It is interesting to note that checking if a point is in a polygon can be reduced to checking if the point is inside a particular triangle. And checking the presence of a point in a triangle is a constant time operation. The main trick is to use binary search to search for the triangle in which the point may lie. Here we use orientation of the point with the edges of the triangles. We can clearly see that the edges of the triangle, excluding the sides of the polygon except for the first and last triangle, divide the whole plane into discrete parts(They divide the whole 360 degrees).
 
-Example: Line AB, AC, AD, AE, AF divide the whole plane into disjoint parts. Here we have excluded the edges of the polygon BC, CD, DE and EF.
+Example: Line AB, AC, AD, AE, AF divide the whole plane into disjoint parts. Here we have excluded the edges of the polygon BC, CD, DE, EF except AB and AF.
 
 ###Convex Hull
 Given a set of points X, a convex hull is the smallest convex set that contains X.
