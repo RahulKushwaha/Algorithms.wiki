@@ -89,3 +89,91 @@ Before going straight in the algorithm it is important to note that points on th
 			number of points in the output > 2).
 
 			Add the current point at the end of the output.
+
+
+	#define SIZE 100001
+	using namespace std;
+	typedef long long ll;
+
+	pair<int, int> points[SIZE];
+	pair<int, int> output[SIZE];
+	pair<int, int> a;
+
+	long distance(pair<int, int>& a, pair<int, int>&b) {
+		return (b.first - a.first)* (b.first - a.first) + (b.second - a.second)* (b.second - a.second);
+	}
+
+	long inline orientation(pair<int, int>& a, pair<int, int>& b, pair<int, int>& c) {
+		// Positive: Clockwise
+		// Negative: Counter Clockwise
+		// Zero: Collinear Points
+		return ((long)b.second - (long)a.second) * ((long)c.first - (long)b.first) -
+			((long)c.second - (long)b.second) * ((long)b.first - (long)a.first);
+	}
+
+	bool inline orientation_1(pair<int, int>& b, pair<int, int>& c) {
+		long o = orientation(a, b, c);
+
+		if (o == 0) {
+			int d1 = distance(a, b);
+			int d2 = distance(a, c);
+			return d1 < d2;
+		}
+
+		return o < 0;
+	}
+
+	int main()
+	{
+		freopen("input.txt", "r", stdin);
+		freopen("output.txt", "w", stdout);
+		cin.tie(NULL);
+
+		int n, u, v, m, lx = INT_MAX, ly, leftMostIndex;
+		long o;
+
+		cin >> n;
+
+		for (int j = 0; j < n; j++) {
+			cin >> u >> v;
+			points[j].first = u, points[j].second = v;
+			if (u < lx || (u == lx && v < ly)) {
+				lx = u, ly = v;
+				a = points[j];
+				leftMostIndex = j;
+			}
+		}
+
+		swap(points[0], points[leftMostIndex]);
+
+		sort(points + 1, points + n, orientation_1);
+		points[n] = points[0];
+
+		m = 2;
+		output[0] = points[0], output[1] = points[1];
+
+		for (int k = 2; k <= n; k++) {
+			o = orientation(output[m - 2], output[m - 1], points[k]);
+			if (o < 0) {
+				output[m++] = points[k];
+			}
+			else if (o >= 0) {
+				while (o >= 0) {
+					m--;
+					if (m < 2) {
+						break;
+					}
+
+					o = orientation(output[m - 2], output[m - 1], points[k]);
+				}
+
+				output[m++] = points[k];
+			}
+		}
+
+		for (int k = 0; k < m - 1; k++) {
+			cout << output[k].first << " " << output[k].second << endl;
+		}
+
+		return 0;
+	}
