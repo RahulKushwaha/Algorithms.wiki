@@ -53,3 +53,39 @@ Therefore to check where a point lies inside a triangle or not we can first make
        then the given point D lies inside the triangle.
 
 If we remove the equality above then we will be dealing with the points which are strictly inside the triangle(points on the edge will not be considered as inside the triangle).
+##Convex Polygon:
+A convex polygon is a polygon in which the orientation of any three consecutive points clockwise or counter-clockwise will be non-negative or non-positive respectively(negative if thumb points down and positive if thumb points up).
+
+###Convex Set:
+A set of points is a Convex set if taken two points in the set, all the points on the line segment are in the set itself.
+
+###Area
+
+###Convex Hull
+Given a set of points X, a convex hull is the smallest convex set that contains X.
+
+####Graham Scan
+Before going straight in the algorithm it is important to note that points on the extreme left, right, top and bottom will be the part of Convex Hull. 
+
+	Take a point at extreme left-bottom
+	Swap this point with the first point.
+	Sort all the points except the first one. 
+		Compare function calculates the orientation of two points
+		wrt first point. The first point is also called the pivot.
+
+		For points which are collinear sort them in non-increasing
+		order.
+
+	Make an empty output vector. Store the first two points in the 
+	output vector. 
+
+	Iterate through all the points calculating the orientation of 
+	the current point with the last two points in the output. 
+		Orientation < 0
+			Add the current point at the end of the output.
+		Orientation >= 0
+			While Orientation >=0 keep removing the last
+			point from the output(keep a check if the 
+			number of points in the output > 2).
+
+			Add the current point at the end of the output.
