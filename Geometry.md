@@ -61,6 +61,22 @@ A set of points is a Convex set if taken two points in the set, all the points o
 
 ###Area
 
+###Check if a point is inside Convex Polygon:
+Using the formula given above for calculating the orientation, positive value means thumb pointing downwards and negative value means thumb pointing upwards.
+####Naive Method: 
+Take the point in consideration and checks its orientation with all edges of the polygon. Edges of the polygon are considered in clockwise direction. If the orientation of the point is positive with all the edges then the point is inside the polygon. Orientation 0 means that the point is on the edge. 
+
+Time Complexity: O(n)
+
+####Fast Method: 
+![](https://s30.postimg.org/qhihpiuj5/Convex_Polygon.png)
+
+In order to solve this problem faster we need to understand one thing that a convex polygon can be decomposed into a disjoint set of triangles. Combining all the triangles will give us the convex hull back. The way we decompose the triangle is that we choose a pivot point and draw straight lines to the other points. 
+
+As we can see in the above figure: Polygon = ABC + ACD + ADE + AEF. A is used as the pivot point in the above polygon. It is interesting to note that checking if a point is in a polygon can be reduced to checking if the point is inside a particular triangle. And checking the presence of a point in a triangle is a constant time operation. The main trick is to use binary search to search for the triangle in which the point may lie. Here we use orientation of the point with the edges of the triangles. We can clearly see that the edges of the triangle, excluding the sides of the polygon except for the first and last triangle, divide the whole plane into discrete parts(They divide the whole 360 degrees).
+
+Example: Line AB, AC, AD, AE, AF divide the whole plane into disjoint parts. Here we have excluded the edges of the polygon BC, CD, DE and EF.
+
 ###Convex Hull
 Given a set of points X, a convex hull is the smallest convex set that contains X.
 
