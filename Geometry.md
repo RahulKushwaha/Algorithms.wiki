@@ -146,7 +146,8 @@ Problem: Given a set of points check their presence in the Convex Polygon.
 			o1 = orientation(a, b, d);
 			o2 = orientation(b, c, d);
 			o3 = orientation(c, a, d);
-			if ((triangleIndex == 0 && (o1 >= 0 || o2 >= 0)) || (triangleIndex == n - 2 && (o2 >= 0 || o3 >= 0)) || (o2 >= 0)) {
+			if ((triangleIndex == 0 && (o1 >= 0 || o2 >= 0)) ||
+                            (triangleIndex == n - 2 && (o2 >= 0 || o3 >= 0)) || (o2 >= 0)) {
 				flag = false;
 				break;
 			}
