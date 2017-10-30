@@ -7,7 +7,7 @@ For example:
 
 There can be many LIS for a particular input. Just to point it out that sub-sequence does not require elements to be consecutive but to only follow the same relative order(basically you cannot shuffle the elements).
 
-###Dynamic Programming
+## Dynamic Programming
 
     int lengthOfLIS(vector<int>& input) {
         vector<int> lookup;
@@ -41,7 +41,7 @@ Time Complexity: O(n^2)
 
 Space Complexity: O(n + n) [One for storing the length of the LIS and other one for getting actual LIS].
 
-###Patience Sorting
+## Patience Sorting
 This technique can be best explained with the help of an example.
 
     input = {1, 4, 5, 6, 3, 2, 9}
