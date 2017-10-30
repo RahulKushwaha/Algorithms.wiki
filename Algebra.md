@@ -1,4 +1,4 @@
-#Greatest Common Divisor: 
+## Greatest Common Divisor: 
 
 	int GCD(int a, int b){
 		if(a == 0){
@@ -8,7 +8,7 @@
 		return GCD(b % a, a);
 	}
 
-#Euler Totient Function: 
+## Euler Totient Function: 
 
 phi(n) = It tells us the count of numbers from 1 to n, including n, which are relatively prime to n.
 
