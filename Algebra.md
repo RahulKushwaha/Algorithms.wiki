@@ -7,6 +7,15 @@
 
 		return GCD(b % a, a);
 	}
+## Lowest Common Multiple:
+
+    int simpleLCM(int a, int b){
+        return (a * b) / GCD(a, b);
+    }
+        
+    int LCM(int a, int b, int c){
+        return simpleLCM(a, simpleLCM(b, c));
+    }
 
 ## Euler Totient Function: 
 
