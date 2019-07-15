@@ -1,7 +1,7 @@
-###Definition:
+### Definition:
 For a given graph, spanning tree refers to a subgraph which is a fully connected tree(remember tree is a graph in which there exists only a single path between any pair or vertices). If we assign weights to all the edges of the graph, then the spanning tree with minimum weight of all the possible spanning trees is the minimum spanning tree. 
 
-###Kruskal's Algorithm:
+### Kruskal's Algorithm:
 Let us first define an empty graph called MST. Sort all the edges of the input graph in non-decreasing order of edge weights. Iterate through all the edges of the graph in order. For each edge we need to check if adding that particular edge will introduce cycle in MST. If not then add the edge to MST otherwise reject it. We can use Disjoint-Set data structure to check for cycles.
 
 	class UnionFind{
