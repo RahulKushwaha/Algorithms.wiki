@@ -7,7 +7,7 @@ And we have a list of functions like: Max, Min, etc,. Let's denote the functions
 
 	y = f(x, y)
 
-##Naive Method: 
+## Naive Method: 
 
 Query: f(i, j)
 
@@ -23,7 +23,7 @@ Time Complexity: O(n)
 
 There are many ways we can improve the query time. The fundamental idea behind is to percompute the results of the different segments of the input array. The size of the segment and overlap between different segments ultimately contributes to the final space and time complextiy.
 
-##Square Root Decomposition:
+## Square Root Decomposition:
 
 Here we divide the input into segments equal to sqrt(n) and there are sqrt(n) segments where n is the size of the input.
 
@@ -118,7 +118,7 @@ Query Time Complexity: O(sqrt n) + 2 * O(sqrt n) = O(sqrt n)
 		}
 	};
 
-##MO Algorithm
+## MO Algorithm
 
 There is another way we can apply the decomposition. If the problem involves offline queries, queries which do not modify the input and therefore can be rearranged before answering, we can apply sqrt decomposition to the queries.
 We can collect all the queries and sort them in a manner that allows for reducing the overall time complexity.
@@ -136,7 +136,7 @@ Therefore to solve all the queries of block we will be moving the right index by
 	Time Complexity for a block: O(Q * k + n)
 	Time Complexity: O(k * (Q * k + n)) = O(kQ + k^2 + kn) = O(kQ + n + kn) = O(k*(Q + n))
 
-##Sparse Table:
+## Sparse Table:
 Here is another decomposition where we divide the input array in overlapping segments each of size 2^j, 0 <= j <= log(n).
 Let us denote all the segments as lookup[i][j]
 	
