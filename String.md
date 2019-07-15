@@ -1,6 +1,6 @@
 This tutorial presents some of the commonly used algorithms and techniques for solving string problems.
 
-###Hashing
+### Hashing
 The most basic problem encountered to any coder is the string search problem. Here we are supposed to find the occurrence of a pattern in big text document. In this section we will discuss the technique of hashing to solve this problem.
 
 The underlying principle behind this approach is to compare hash values, hash values are integers, of the pattern with all the substrings of the text rather than comparing the substring with the pattern character by character. If the hash of the both the pattern and substring are equal we can actually compare them. If the hash function is good, less collision and even distribution, we can avoid a lot useless comparisons. But this involves calculating hash for every substring of the text.
@@ -46,7 +46,7 @@ So in essence we calculate hash of each substring of length m and compare it wit
 	TODO: Sample Code;
 
 
-###Z Function
+### Z Function
 This function calculates for each index i, 0 <= i <= n, the length of the substring, k, for which input.substr(0, k) == input.substr(i, k).
 
 For example:
@@ -108,7 +108,7 @@ For example: During the ith step we scan the input from i to i + k where k is th
 
 Time Complexity = O(n)
 
-###Suffix Array
+### Suffix Array
 As the name suggests Suffix Array is a collection of all the suffixes of the input.
 
 For example: Denoting Suffix Array by sa[]
