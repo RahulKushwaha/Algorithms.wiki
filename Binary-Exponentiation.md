@@ -41,7 +41,7 @@ To calculate a^n we need the sum of subset of aux elements which can be done in 
 
 Time Complexity: O(p + p) = O(lgn + lgn) = O(lgn). In worst case scenario we need to multiply lgn times and add as well. Here we are not assuming the cost of multiplying two numbers(or to be constant).
 
-###Recursive
+### Recursive
 
     int myPow(int x, int n){
         if(n == 0){
@@ -62,7 +62,7 @@ Time Complexity: O(p + p) = O(lgn + lgn) = O(lgn). In worst case scenario we nee
         
     }
 
-###Iterative
+### Iterative
     int pow(int x, int n){
         int result = 1;
         int currentProduct = 1;
