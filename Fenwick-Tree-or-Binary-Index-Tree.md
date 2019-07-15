@@ -1,8 +1,8 @@
-##Why?
+## Why?
 
 Suppose we have an array and we want to answer a query: Find sum of all the elements from index i to j.
 
-###Method 1: 
+### Method 1: 
 Iterate from i to j and accumulate the result. 
 	
 	int result = 0;
@@ -12,7 +12,7 @@ Iterate from i to j and accumulate the result.
 
 Time Complexity: O(n) [In the worst case we can query Sum(1, n)]
 
-###Method 2: 
+### Method 2: 
 We can have an auxiliary array called aux of the same length as the input. 
 
     aux[i] = sum of all the elements from 1 to i.
@@ -55,8 +55,8 @@ Let's define a function,
 
 So, it clear from the above explanation that if we turn off the last set bit of a number we get a number which is smaller than the original number.
 
-##Range Sum:
-
+## Range Sum:
+ 
 Let us define another function called fenwick sum,
 
     fsum(x) = sum(g(x) + 1, x)
@@ -93,7 +93,7 @@ Now we can easily see that
 Time Complexity: The application of function g(n) reduces one bit at time. In worst case scenario the complexity of Sum(n), 1111..1111, will be equal t0 the number of bits, O(log(n)).
 To calcuate the sum from i to j we need to call Sum two times. Therefore, the total time complexity is: 2 * O(lg(n)) => O(lg(n))
 
-##Updation:
+## Updation:
 Suppose we want to update a number at a particular index? Before this we need to understand how a number at a particular index contributes to the different segments.
 
 For example:
