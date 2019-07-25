@@ -1,6 +1,6 @@
-##Line
+## Line
 
-###Equation of a line
+### Equation of a line
     
     Ax + By + c = 0
 
@@ -26,11 +26,11 @@ We know that the above equations can also be treated as Vector Equations, C bein
 
 With real numbers we need to be careful about float division and equality.
 
-###Intersection of Line Segments
+### Intersection of Line Segments
 We can find the equations of the lines corresponding to the line segments. Find the point of intersection of lines and test whether that points lies on both the lines or not.
 
 
-###Check if Line Segments Intersect (Method 2)
+### Check if Line Segments Intersect (Method 2)
 Orientation: Let us define three points on a plane, (A, B, C), and connect them. Now if we take out right hand, point our fingers towards the line AB(line segment from A to B) and curl our fingers towards BC, then the direction in which you curl your fingers gives the Orientation. It can be clockwise or counter clockwise. Another point to note is that the direction of the thumb can also be used just like it is used in Vector Cross Product.
 
     long inline orientation(pair<long, long>& a, pair<long, long>& b, pair<long, long>& c) {
@@ -42,7 +42,7 @@ Orientation: Let us define three points on a plane, (A, B, C), and connect them.
     }
 
 
-###Check if a point is inside a Triangle
+### Check if a point is inside a Triangle
 It should be noted that the Orientation of the triangle can be positive or negative(if we treat the sides of the triangle as vectors). Take the three points that define the Triangle and use the above formula to calculate it. If the Orientation of a triangle is negative we can make it positive by swapping the order of the last two vertices or vice versa.
 
 Therefore to check where a point lies inside a triangle or not we can first make the Orientation of the triangle to be positive and then the given point will lie inside the triangle if the Orientation of that point is positive with the all the edges. 
@@ -53,22 +53,22 @@ Therefore to check where a point lies inside a triangle or not we can first make
        then the given point D lies inside the triangle.
 
 If we remove the equality above then we will be dealing with the points which are strictly inside the triangle(points on the edge will not be considered as inside the triangle).
-##Convex Polygon:
+## Convex Polygon:
 A convex polygon is a polygon in which the orientation of any three consecutive points clockwise or counter-clockwise will be non-negative or non-positive respectively(negative if thumb points down and positive if thumb points up).
 
-###Convex Set:
+### Convex Set:
 A set of points is a Convex set if taken two points in the set, all the points on the line segment are in the set itself.
 
-###Area
+### Area
 
-###Check if a point is inside Convex Polygon:
+### Check if a point is inside Convex Polygon:
 Using the formula given above for calculating the orientation, positive value means thumb pointing downwards and negative value means thumb pointing upwards.
-####Naive Method: 
+#### Naive Method: 
 Take the point in consideration and checks its orientation with all edges of the polygon. Edges of the polygon are considered in clockwise direction. If the orientation of the point is positive with all the edges then the point is inside the polygon. Orientation 0 means that the point is on the edge. 
 
 Time Complexity: O(n)
 
-####Fast Method: 
+#### Fast Method: 
 ![](https://s30.postimg.org/qhihpiuj5/Convex_Polygon.png)
 
 In order to solve this problem faster we need to understand one thing that a convex polygon can be decomposed into a disjoint set of triangles. Combining all the triangles will give us the convex hull back. The way we decompose the triangle is that we choose a pivot point and draw straight lines to the other points. 
@@ -164,10 +164,10 @@ Problem: Given a set of points check their presence in the Convex Polygon.
 		return 0;
 	}
 
-###Convex Hull
+### Convex Hull
 Given a set of points X, a convex hull is the smallest convex set that contains X.
 
-####Graham Scan
+#### Graham Scan
 Before going straight in the algorithm it is important to note that points on the extreme left, right, top and bottom will be the part of Convex Hull. 
 
 	Take a point at extreme left-bottom
